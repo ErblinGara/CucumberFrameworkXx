@@ -1,7 +1,7 @@
 @Parameter
 Feature: Background keyword example
 
-  Background:
+  Background: 
     Given precondition1
     And precondition2
 

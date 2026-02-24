@@ -12,7 +12,11 @@ import io.cucumber.junit.CucumberOptions;
 			features = "src/test/resources/features/",
 			
 			// we specify the path to the step definitions
-			glue = "com.neotech.steps",
+			glue = {
+			        "Group1Project",
+			        "com.neotech.utils",
+			        "com.neotech.steps"
+			    },
 			
 			dryRun = false, //if true, it will not run the tests, just check for issues(syntax, unglued steps etc.)
 			
@@ -20,7 +24,19 @@ import io.cucumber.junit.CucumberOptions;
 			monochrome = true,
 			
 			//with tags, we can specify which scenarios to run
-			tags = "@dataTable"
+			tags = "@License"
+			
+//			plugin = {
+//				//prints the Gherkin scenario steps into the console
+//				"pretty",
+//				//creates html report inside the project
+//				"html: target/cucumber-default-report.html",
+//				//stores all step details in a json file
+//				"json: target/cucumber.json"
+//			}
+			
+			
+			
 		)
 
 

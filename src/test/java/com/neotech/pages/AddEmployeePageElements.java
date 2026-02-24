@@ -11,6 +11,9 @@ public class AddEmployeePageElements {
 	@FindBy(id = "first-name-box")
 	public WebElement firstName;
 	
+	@FindBy(id = "middle-name-box")
+	public WebElement middleName;
+	
 	@FindBy(id = "last-name-box")
 	public WebElement lastName;
 	
@@ -31,6 +34,7 @@ public class AddEmployeePageElements {
 	
 	@FindBy(id = "modal-save-button")
 	public WebElement saveButton;
+	
 	
 	public AddEmployeePageElements() {
 		PageFactory.initElements(BaseClass.driver, this);

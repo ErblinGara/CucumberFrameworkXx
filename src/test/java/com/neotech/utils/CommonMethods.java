@@ -342,7 +342,7 @@ public class CommonMethods extends PageInitializer {
 	 * 
 	 * @param fileName
 	 */
-	public static String takeScreenshot(String fileName) {
+	public static byte[] takeScreenshot(String fileName) {
 		// create an object that can take screenshot
 		TakesScreenshot ssDriver = (TakesScreenshot) driver;
 
@@ -367,7 +367,8 @@ public class CommonMethods extends PageInitializer {
 			System.out.println("screenshot can not be created");
 		}
 
-		return screenShotFilePath;
+		byte[] screenShotFile = ssDriver.getScreenshotAs(OutputType.BYTES);
+		return screenShotFile;
 	}
 	
 	
@@ -381,6 +382,21 @@ public class CommonMethods extends PageInitializer {
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM_dd_HH_mm_ss_");
 		
 		return sdf.format(date);
+	}
+	
+	/**
+	 * This method selects an option from a list of web elements whose value matches the given parameter value
+	 * 
+	 * @param options
+	 * @param value
+	 */
+	public void clickOnElement(List<WebElement> options, String value) {
+		for(WebElement option: options) {
+			if(option.getText().equals(value)) {
+				click(option);
+				break;
+			}
+		}
 	}
 
 }

@@ -1,5 +1,7 @@
 package com.neotech.pages;
 
+import java.util.List;
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -19,6 +21,21 @@ public class DashboardPageElements extends CommonMethods {
 	
 	@FindBy(xpath = "//span[text()='Employee List']")
 	public WebElement employeeList;
+	
+	@FindBy(id = "account-job")
+	public WebElement accountMenu;
+	
+	@FindBy(id = "logoutLink")
+	public WebElement logout;
+	
+	@FindBy(xpath = "//span[text()='My Info']")
+	public WebElement myInfo;
+	
+	@FindBy(xpath = "//div[@id='menu-content']/ul/li")
+	public List<WebElement> menuList;
+	
+	@FindBy(xpath = "//li[@id='menu_news_More']/a")
+	public WebElement moreMenuItem;
 	
 	
 	public DashboardPageElements() {
